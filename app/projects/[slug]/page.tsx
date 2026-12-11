@@ -10,6 +10,8 @@ const projectsData: Record<string, {
   tech: string;
   role: string;
   link: string;
+  linkLabel: string;
+  sourceLink?: string;
   image: string;
   tagline: string;
 }> = {
@@ -19,9 +21,11 @@ const projectsData: Record<string, {
       'A full-stack e-commerce platform built from the ground up with a modern tech stack. Features include a dynamic product catalog, secure user authentication, an admin panel for inventory management, and a streamlined checkout process. The application is designed with responsive layouts and optimized for performance across all devices.',
     category: 'WEB DEVELOPMENT',
     year: '2026',
-    tech: 'Next.js, TypeScript, Supabase, PostgreSQL',
+    tech: 'Next.js, TypeScript, Tailwind CSS, Prisma, Supabase, PostgreSQL, NextAuth',
     role: 'Full-Stack Developer',
-    link: 'https://aamirfabrics-nine.vercel.app/',
+    link: 'https://aamirfabrics.vercel.app/',
+    linkLabel: 'VISIT LIVE SITE',
+    sourceLink: 'https://github.com/Faraz-Aamir/AAMIR-FABRICS',
     image: '/images/project-ecommerce.png',
     tagline: 'THE NEXT-GEN ONLINE SHOPPING EXPERIENCE',
   },
@@ -34,6 +38,7 @@ const projectsData: Record<string, {
     tech: '74LS148, 74LS138, NE555 Timer, LEDs',
     role: 'Hardware Engineer',
     link: 'https://github.com/Faraz-Aamir/Industrial-Multi-Zone-Critical-Alarm-Network',
+    linkLabel: 'VIEW SOURCE',
     image: '/images/project-dld.jpeg',
     tagline: 'INDUSTRIAL MULTI-ZONE CRITICAL ALARM SYSTEM',
   },
@@ -45,7 +50,8 @@ const projectsData: Record<string, {
     year: '2026',
     tech: 'Python, Scapy, Colorama',
     role: 'Developer',
-    link: 'https://github.com/Faraz-Aamir/CodeAlpha_Basic_Network_Sniffer',
+    link: 'https://github.com/Faraz-Aamir/Basic_Network_Sniffer',
+    linkLabel: 'VIEW SOURCE',
     image: '/images/project-sniffer.jpeg',
     tagline: 'REAL-TIME NETWORK PACKET ANALYSIS',
   },
@@ -57,19 +63,22 @@ const projectsData: Record<string, {
     year: '2026',
     tech: 'HTML5, CSS3, JavaScript',
     role: 'Developer',
-    link: 'https://github.com/Faraz-Aamir/Phishing_Awareness_Module',
+    link: 'https://phishguard-awareness.vercel.app/',
+    linkLabel: 'VISIT LIVE SITE',
+    sourceLink: 'https://github.com/Faraz-Aamir/Phishing_Awareness_Module',
     image: '/images/project-phishguard.png',
     tagline: 'INTERACTIVE PHISHING AWARENESS TRAINING',
   },
   'code-alpha': {
     name: 'CODE ALPHA',
     description:
-      'A robust C++ based Online Judge (OJ) platform designed similar to LeetCode. Users can attempt C++ programming challenges, write their solutions in an integrated environment, and have their code evaluated against rigorous test cases. It features automated compilation, execution, and result verification to provide immediate feedback on whether the solution is accepted or has errors.',
+      'A robust C++ based Online Judge (OJ) platform designed similar to LeetCode. Users can attempt C++ programming challenges, write their solutions in an integrated environment, and have their code evaluated against rigorous test cases. It features automated compilation, execution, and result verification to provide immediate feedback on whether the solution is accepted or has errors. The underlying system (OOPS-Project) adds custom containers, a problem bank, a scoring engine and an evaluation engine, built with full OOP in C++.',
     category: 'SOFTWARE ENGINEERING',
     year: '2026',
-    tech: 'C++, Object-Oriented Programming, Data Structures',
+    tech: 'C++, Object-Oriented Programming, Data Structures, STL',
     role: 'Backend Developer',
-    link: '#',
+    link: 'https://github.com/Faraz-Aamir/OOPS-Project',
+    linkLabel: 'VIEW SOURCE',
     image: '/images/project-codealpha.png',
     tagline: 'C++ ONLINE JUDGE PLATFORM',
   },
@@ -98,5 +107,9 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = projectsData[slug];
   if (!project) notFound();
 
-  return <ProjectDetailClient project={project} />;
+  const slugs = Object.keys(projectsData);
+  const nextSlug = slugs[(slugs.indexOf(slug) + 1) % slugs.length];
+  const nextProject = { slug: nextSlug, name: projectsData[nextSlug].name };
+
+  return <ProjectDetailClient project={project} nextProject={nextProject} />;
 }

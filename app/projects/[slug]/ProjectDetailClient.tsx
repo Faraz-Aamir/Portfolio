@@ -4,8 +4,10 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
+import Link from 'next/link';
 import SmoothScroll from '@/components/SmoothScroll';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,10 +20,18 @@ interface ProjectData {
   tech: string;
   role: string;
   link: string;
+  linkLabel: string;
+  sourceLink?: string;
   image: string;
 }
 
-export default function ProjectDetailClient({ project }: { project: ProjectData }) {
+export default function ProjectDetailClient({
+  project,
+  nextProject,
+}: {
+  project: ProjectData;
+  nextProject: { slug: string; name: string };
+}) {
   const heroRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -99,16 +109,28 @@ export default function ProjectDetailClient({ project }: { project: ProjectData 
           </div>
           <div>
             <p className="project-detail-description">{project.description}</p>
-            {project.link && project.link !== '#' && (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-detail-link"
-              >
-                VISIT WEBSITE →
-              </a>
-            )}
+            <div className="project-detail-links">
+              {project.link && project.link !== '#' && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-detail-link"
+                >
+                  {project.linkLabel || 'VISIT WEBSITE'} →
+                </a>
+              )}
+              {project.sourceLink && (
+                <a
+                  href={project.sourceLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-detail-link project-detail-link--secondary"
+                >
+                  VIEW SOURCE ↗
+                </a>
+              )}
+            </div>
           </div>
         </div>
 
@@ -123,7 +145,18 @@ export default function ProjectDetailClient({ project }: { project: ProjectData 
             style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
           />
         </div>
+
+        <div className="project-next">
+          <span className="project-next-label">NEXT PROJECT</span>
+          <Link href={`/projects/${nextProject.slug}`} className="project-next-link">
+            {nextProject.name} →
+          </Link>
+          <Link href="/#projects" className="project-next-all">
+            ALL PROJECTS
+          </Link>
+        </div>
       </div>
+      <Footer />
     </>
   );
 }
