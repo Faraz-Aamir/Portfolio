@@ -190,7 +190,11 @@ ol {
   padding: 1.25rem 2rem;
   z-index: 1000;
   color: var(--text-primary);
-  transition: color 0.5s ease;
+  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  transition: color 0.5s ease, background-color 0.5s ease;
 }
 
 .header-left,
@@ -453,7 +457,19 @@ ol {
 
 .projects-title {
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: 1.5rem;
+}
+
+.projects-intro {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  text-transform: none;
+  max-width: 640px;
+  margin: 0 auto 4rem;
 }
 
 /* Bento Grid Layout */
@@ -556,20 +572,56 @@ ol {
   -webkit-backdrop-filter: blur(4px);
 }
 
-/* Bottom Info */
+/* Top row: tag + year, aligned */
+.bento-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.bento-card-year {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.35rem 0.8rem;
+  border-radius: 100px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Bottom Info — always visible, with a readable gradient */
+.bento-card-overlay {
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.15) 0%, rgba(10, 10, 10, 0) 35%, rgba(10, 10, 10, 0.72) 100%);
+}
+
 .bento-card-info {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  transform: translateY(10px);
-  opacity: 0;
+  transform: translateY(0);
+  opacity: 1;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
               opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bento-card:hover .bento-card-info {
-  transform: translateY(0);
-  opacity: 1;
+.bento-card-desc {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: none;
+  max-width: 520px;
+}
+
+.bento-card-tech {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .bento-card-name {
@@ -828,6 +880,7 @@ ol {
   position: fixed;
   inset: 0;
   background: var(--overlay-bg);
+  color: var(--text-primary);
   z-index: 999;
   display: flex;
   flex-direction: column;
@@ -836,6 +889,12 @@ ol {
   pointer-events: none;
   clip-path: inset(0 0 100% 0);
   transition: background-color 0.5s ease;
+}
+
+/* Light mode: menu items must stay dark-on-light, never pale-on-pale */
+[data-theme="light"] .nav-link,
+[data-theme="light"] .nav-social {
+  color: #111111;
 }
 
 .nav-overlay.open {
@@ -862,11 +921,13 @@ ol {
   font-size: clamp(2.5rem, 7vw, 7rem);
   line-height: 1;
   letter-spacing: -0.03em;
+  color: var(--text-primary);
   cursor: pointer;
   transition: opacity 0.3s ease, transform 0.3s ease;
   opacity: 0;
   transform: translateY(40px);
   display: block;
+  text-align: left;
 }
 
 .nav-link:hover {
@@ -885,11 +946,13 @@ ol {
   font-weight: 900;
   font-size: clamp(2rem, 5vw, 5rem);
   letter-spacing: -0.02em;
+  color: var(--text-primary);
   cursor: pointer;
   transition: opacity 0.3s ease;
   opacity: 0;
   transform: translateY(30px);
   display: block;
+  text-align: left;
 }
 
 .nav-social:hover {
@@ -1428,4 +1491,206 @@ ol {
   .custom-cursor {
     display: none !important;
   }
+}
+
+/* --- Experience Section --- */
+.experience {
+  padding: 8rem 2rem;
+}
+
+.experience-title {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.experience-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.experience-item {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  background: var(--card-bg);
+}
+
+.experience-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.experience-role {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.experience-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.experience-org {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.experience-desc {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  text-transform: none;
+  margin-top: 1rem;
+  max-width: 680px;
+}
+
+/* --- Contact Form --- */
+.contact-form {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 560px;
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-form-field span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.contact-form-field input,
+.contact-form-field textarea {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  width: 100%;
+  outline: none;
+  text-transform: none;
+}
+
+.contact-form-field input:focus,
+.contact-form-field textarea:focus {
+  border-color: var(--text-primary);
+}
+
+.contact-form-submit {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  padding: 1rem 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 100px;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  width: fit-content;
+}
+
+.contact-form-submit:hover {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-color: var(--text-primary);
+}
+
+.contact-form-note {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-transform: none;
+}
+
+/* --- Project Detail: links + next project --- */
+.project-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.project-detail-link--secondary {
+  color: var(--text-secondary);
+}
+
+.project-next {
+  margin-top: 6rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.project-next-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.project-next-link {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.project-next-link:hover {
+  opacity: 0.7;
+}
+
+.project-next-all {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.25rem;
+}
+
+.project-next-all:hover {
+  color: var(--text-primary);
 }
