@@ -15,6 +15,9 @@ const projects = [
     image: '/images/project-ecommerce.png',
     category: 'WEB DEVELOPMENT',
     size: 'featured',
+    year: '2026',
+    tech: 'Next.js · TypeScript · Tailwind · Supabase',
+    description: 'Full-stack e-commerce for premium unstitched fabrics — storefront, cart, checkout and admin panel.',
   },
   {
     slug: 'dld-alarm-network',
@@ -22,6 +25,9 @@ const projects = [
     image: '/images/project-dld.jpeg',
     category: 'HARDWARE / DLD',
     size: 'horizontal',
+    year: '2026',
+    tech: '74LS148 · 74LS138 · NE555 · LEDs',
+    description: 'Hardware priority alarm system monitoring 8 industrial safety zones at once.',
   },
   {
     slug: 'phishing-awareness',
@@ -29,6 +35,9 @@ const projects = [
     image: '/images/project-phishguard.png',
     category: 'CYBERSECURITY',
     size: 'square',
+    year: '2026',
+    tech: 'HTML5 · CSS3 · JavaScript',
+    description: 'Interactive phishing-awareness training — 6 attack types, real examples and a 10-question quiz.',
   },
   {
     slug: 'network-sniffer',
@@ -36,6 +45,9 @@ const projects = [
     image: '/images/project-sniffer.jpeg',
     category: 'CYBERSECURITY',
     size: 'square',
+    year: '2026',
+    tech: 'Python · Scapy · Colorama',
+    description: 'Real-time packet capture and analysis — protocols, ports, TTL, TCP flags and top talkers.',
   },
   {
     slug: 'code-alpha',
@@ -43,6 +55,9 @@ const projects = [
     image: '/images/project-codealpha.png',
     category: 'SOFTWARE ENGINEERING',
     size: 'square',
+    year: '2026',
+    tech: 'C++ · OOP · Data Structures',
+    description: 'C++ online judge platform — challenges, automated compilation and instant verdicts.',
   },
 ];
 
@@ -92,6 +107,10 @@ export default function Projects() {
       <div className="projects-title heading-lg" ref={titleRef}>
         PROJECTS
       </div>
+      <p className="projects-intro">
+        Selected work — real projects, built end to end. Click any card for
+        the full case, live site or source code.
+      </p>
       <div className="bento-grid">
         {projects.map((project) => (
           <Link
@@ -116,10 +135,15 @@ export default function Projects() {
               />
             </div>
             <div className="bento-card-overlay">
-              <span className="bento-card-tag">{project.category}</span>
+              <div className="bento-card-top">
+                <span className="bento-card-tag">{project.category}</span>
+                <span className="bento-card-year">{project.year}</span>
+              </div>
               <div className="bento-card-info">
                 <h3 className="bento-card-name">{project.name}</h3>
-                <span className="bento-card-cta">VIEW →</span>
+                <p className="bento-card-desc">{project.description}</p>
+                <span className="bento-card-tech">{project.tech}</span>
+                <span className="bento-card-cta">VIEW PROJECT →</span>
               </div>
             </div>
           </Link>

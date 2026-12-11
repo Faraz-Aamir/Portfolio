@@ -7,13 +7,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const skills = [
-  { name: 'CYBERSECURITY', tools: 'Burp Suite · Wireshark · Nmap' },
+  { name: 'C++', tools: 'OOP · DSA · STL · Systems Programming' },
+  { name: 'CYBERSECURITY', tools: 'Wireshark · Nmap · Scapy' },
+  { name: 'NETWORK SECURITY', tools: 'TCP/IP · Firewalls · IDS/IPS · Packet Analysis' },
   { name: 'WEB DEVELOPMENT', tools: 'Next.js · React · TypeScript' },
-  { name: 'PYTHON', tools: 'Flask · Automation · Scripting' },
-  { name: 'C++', tools: 'OOP · DSA · Systems Programming' },
-  { name: 'NETWORK SECURITY', tools: 'TCP/IP · Firewalls · IDS/IPS' },
-  { name: 'ETHICAL HACKING', tools: 'Metasploit · Kali · OWASP' },
-  { name: 'AI & AUTOMATION', tools: 'OpenCV · TensorFlow · ML' },
+  { name: 'PYTHON', tools: 'Scapy · Automation · Scripting' },
+  { name: 'ETHICAL HACKING', tools: 'Kali Linux · OWASP · CTF' },
   { name: 'PROBLEM SOLVING', tools: 'Competitive Programming · CTF' },
 ];
 
