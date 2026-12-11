@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Faraz Aamir — Portfolio
 
-## Getting Started
+Live site: https://farazaamir.vercel.app
 
-First, run the development server:
+Portfolio of Faraz Aamir — Cybersecurity student at FAST NUCES Islamabad, web developer, and problem solver. Bold black brutalist design, built with Next.js.
+
+## What is on the site
+
+- **Hero** — "I HACK, CODE AND CREATE." with a live Pakistan clock
+- **About** — Cyber Security undergraduate, 3rd semester, FAST NUCES
+- **Projects** — 5 selected projects:
+  - Aamir Fabrics — full-stack e-commerce (Next.js, TypeScript, Supabase) — live at https://aamirfabrics.vercel.app/
+  - DLD Alarm Network — hardware priority alarm, 74LS148 / 74LS138 / NE555
+  - PhishGuard — phishing-awareness training — live at https://phishguard-awareness.vercel.app/
+  - Network Sniffer — Python / Scapy packet capture and analysis
+  - Code Alpha — C++ online judge platform (OOPS-Project)
+- **Skills** — C++, Cybersecurity, Network Security, Web Development, Python, Ethical Hacking, Problem Solving
+- **Experience** — Cyber Security Intern, Code Alpha (2024–2025); Independent Developer (2024–now)
+- **Contact** — contact form (mailto fallback) and resume PDF
+
+## Tech stack
+
+Next.js 16, React 19, TypeScript, GSAP, Lenis, Motion.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start
+```
